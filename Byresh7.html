@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BPCL Value Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://tradebrains.in/wp-content/uploads/2022/11/Fundamental-Analysis-Of-BPCL-Cover-Image.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 40px;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px 40px;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      border: 2px solid;
+      border-image: linear-gradient(135deg, #ffa726, #fb8c00, #f57c00) 1;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 152, 0, 0.6);
+    }
+
+    h2 {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .input-pair {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .input-pair label {
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 5px rgba(0,0,0,0.7);
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-shadow: 0 0 3px rgba(0,0,0,0.6);
+    }
+
+    input[type="number"]::placeholder {
+      color: #ddd;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      background-color: rgba(255, 152, 0, 0.9);
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: background 0.3s ease;
+      text-shadow: 0 0 3px rgba(0,0,0,0.7);
+    }
+
+    button:hover {
+      background-color: rgba(230, 137, 0, 1);
+    }
+
+    .result {
+      margin-top: 25px;
+      font-weight: bold;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+      color: #fff;
+      font-size: 16px;
+      text-align: left;
+      border: 2px solid;
+      border-image: linear-gradient(135deg, #ffcc80, #ffa726) 1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 8px rgba(255, 167, 38, 0.5);
+      text-shadow: 0 0 5px rgba(0,0,0,0.6);
+    }
+
+    .box table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .box table td {
+      padding: 6px 10px;
+    }
+
+    .box table tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    @media (min-width: 600px) {
+      .input-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>BPCL Value Calculator</h2>
+
+    <div class="input-group">
+      <div class="input-pair">
+        <label for="S1">S1:</label>
+        <input type="number" id="S1" placeholder="Enter S1">
+      </div>
+      <div class="input-pair">
+        <label for="S3">S3:</label>
+        <input type="number" id="S3" placeholder="Enter S3">
+      </div>
+      <div class="input-pair">
+        <label for="M1">M1:</label>
+        <input type="number" id="M1" placeholder="Enter M1">
+      </div>
+      <div class="input-pair">
+        <label for="M3">M3:</label>
+        <input type="number" id="M3" placeholder="Enter M3">
+      </div>
+      <div class="input-pair">
+        <label for="S2">S2:</label>
+        <input type="number" id="S2" placeholder="Enter S2">
+      </div>
+      <div class="input-pair">
+        <label for="S4">S4:</label>
+        <input type="number" id="S4" placeholder="Enter S4">
+      </div>
+      <div class="input-pair">
+        <label for="M2">M2:</label>
+        <input type="number" id="M2" placeholder="Enter M2">
+      </div>
+      <div class="input-pair">
+        <label for="M4">M4:</label>
+        <input type="number" id="M4" placeholder="Enter M4">
+      </div>
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result box" id="output"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let S1 = parseFloat(document.getElementById('S1').value) || 0;
+      let S2 = parseFloat(document.getElementById('S2').value) || 0;
+      let S3 = parseFloat(document.getElementById('S3').value) || 0;
+      let S4 = parseFloat(document.getElementById('S4').value) || 0;
+      let M1 = parseFloat(document.getElementById('M1').value) || 0;
+      let M2 = parseFloat(document.getElementById('M2').value) || 0;
+      let M3 = parseFloat(document.getElementById('M3').value) || 0;
+      let M4 = parseFloat(document.getElementById('M4').value) || 0;
+
+      let D1 = Math.abs(S1 - S2);
+      let D2 = Math.abs(S3 - S4);
+      let D3 = Math.abs(M1 - M2);
+      let D4 = Math.abs(M3 - M4);
+
+      let A1 = D1 * 91.29;
+      let A2 = D2 * 91.29;
+      let A3 = D3 * 103.24;
+      let A4 = D4 * 103.24;
+      let total = A1 + A2 + A3 + A4;
+
+      document.getElementById('output').innerHTML = `
+        <table>
+          <tr><td>|S1 - S2| =</td><td>${D1}</td></tr>
+          <tr><td>A1 = ${D1} × 91.29 =</td><td>${A1.toFixed(2)}</td></tr>
+          <tr><td>|S3 - S4| =</td><td>${D2}</td></tr>
+          <tr><td>A2 = ${D2} × 91.29 =</td><td>${A2.toFixed(2)}</td></tr>
+          <tr><td>|M1 - M2| =</td><td>${D3}</td></tr>
+          <tr><td>A3 = ${D3} × 103.24 =</td><td>${A3.toFixed(2)}</td></tr>
+          <tr><td>|M3 - M4| =</td><td>${D4}</td></tr>
+          <tr><td>A4 = ${D4} × 103.24 =</td><td>${A4.toFixed(2)}</td></tr>
+          <tr><td colspan="2"><hr></td></tr>
+          <tr><td>Total Value:</td><td><strong>${total.toFixed(2)}</strong></td></tr>
+        </table>
+      `;
+    }
+  </script>
+</body>
+</html>
